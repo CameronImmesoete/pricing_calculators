@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pricing-calculators"
+version = "0.1.0"
+description = "Standalone Pyodide-ready Python calculators for pricing strategy, demand modeling, bundling, yield management, and competitive auctions."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Cameron Immesoete" }]
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "mypy>=1.14",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "mypy>=1.14",
+]
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+    "optimal_price_demand_calculator.py",
+    "portfolio_cross_price_calculator.py",
+    "promotion_breakeven_calculator.py",
+    "van_westendorp_psm_calculator.py",
+    "bundling_strategy_calculator.py",
+    "two_part_tariff_calculator.py",
+    "yield_management_capacity_calculator.py",
+    "freemium_tier_economics_calculator.py",
+    "skimming_vs_penetration_npv_calculator.py",
+    "competitive_bidding_hhi_calculator.py",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [".venv", ".git"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "W", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+explicit_package_bases = true
+warn_unreachable = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+exclude = ["\\.venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "tests/*",
+    ".venv/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
